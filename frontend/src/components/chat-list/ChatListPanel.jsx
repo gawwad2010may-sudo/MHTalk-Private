@@ -121,7 +121,7 @@ export default function ChatListPanel() {
     ...(app.compact
       ? [
           { label: "Media from all chats", icon: Images, onClick: () => app.openMedia() },
-          { label: "MHTalk AI", icon: Sparkles, onClick: () => app.setSection("ai") },
+          { label: "Taravo AI", icon: Sparkles, onClick: () => app.setSection("ai") },
         ]
       : []),
     { label: "New contact", icon: UserPlus, onClick: () => app.pushPanel("newContact") },
@@ -188,7 +188,7 @@ export default function ChatListPanel() {
         </header>
       ) : (
         <PanelHeader
-          title="MHTalk"
+          title="𝐓𝐞𝐫𝐚𝐯𝐨"
           actions={
             <>
               {!app.compact ? <IconButton icon={NewChatIcon} label="New chat" onClick={() => app.pushPanel("newChat")} /> : null}
@@ -347,9 +347,9 @@ export default function ChatListPanel() {
 
       {app.compact && !selectMode ? (
         <div className="fab-stack">
-          <button type="button" className="fab-pill" onClick={() => app.setSection("ai")} aria-label="Ask MHTalk AI">
+          <button type="button" className="fab-pill" onClick={() => app.setSection("ai")} aria-label="Ask Taravo AI">
             <span className="fab-pill__icon"><Sparkles size={16} strokeWidth={2.2} /></span>
-            Ask MHTalk AI
+            Ask Taravo AI
           </button>
           <button type="button" className="fab" onClick={() => app.pushPanel("newChat")} aria-label="New chat">
             <NewChatIcon size={24} />

@@ -192,3 +192,11 @@ deploy/.env.prod
 
 # files written by the automated tests
 /test_media/
+
+# Tarachat local files - do not upload
+*.sqlite3
+*.sqlite3-journal
+*.backup
+*.backup*
+assistant-backup/
+config/settings/local.py

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Custom SVG icons for WhatsApp-specific glyphs (ticks, chat bubble tails,
  * status ring, nav icons). Generic glyphs come from lucide-react.
  */
@@ -75,12 +75,18 @@ export function NewChatIcon({ size = 22 }) {
 export function LogoMark({ size = 40 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden>
-      <rect width="48" height="48" rx="14" fill="var(--accent)" />
+      <rect width="48" height="48" rx="14" fill="#08080b" />
       <path
-        d="M13 15.5A3.5 3.5 0 0 1 16.5 12h15a3.5 3.5 0 0 1 3.5 3.5v12a3.5 3.5 0 0 1-3.5 3.5H22l-6.4 5.1c-.7.5-1.6 0-1.6-.8V31a3.5 3.5 0 0 1-1-2.5v-13Z"
-        fill="#fff"
+        d="M24 7C13 7 6 14 6 23c0 6 3 10 8 13l-2 7 9-5c2 1 4 1 6 1 10 0 17-7 17-16S34 7 24 7Z"
+        fill="none"
+        stroke="#ffc928"
+        strokeWidth="2.8"
+        strokeLinejoin="round"
       />
-      <path d="m18.5 24.5 5.5-5.5 5.5 5.5" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path
+        d="M13 16h22l-3 5h-7l-4 15h-6l4-15h-9z"
+        fill="#ffc928"
+      />
     </svg>
   );
 }
@@ -117,3 +123,5 @@ export function DefaultAvatarIcon({ group }) {
     </svg>
   );
 }
+
+

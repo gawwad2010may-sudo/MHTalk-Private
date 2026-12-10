@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
+﻿import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowLeft, Camera, ClipboardPaste, Image as ImageIcon, Mic, Send, Smile, Sparkles, Square, X } from "lucide-react";
 import { toast } from "../../services/toast";
 import { readClipboardFiles, shrinkImage } from "../../utils/clipboard";
@@ -21,11 +21,11 @@ function Formatted({ text }) {
       return <Fragment key={`${keyBase}-${index}`}>{part}</Fragment>;
     });
   return lines.map((line, index) => {
-    const bullet = line.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)$/);
+    const bullet = line.match(/^\s*(?:[-*â€¢]|\d+[.)])\s+(.*)$/);
     if (bullet) {
       return (
         <div key={index} className="ai-bullet">
-          <span aria-hidden="true">•</span>
+          <span aria-hidden="true">â€¢</span>
           <span>{inline(bullet[1], index)}</span>
         </div>
       );
@@ -34,7 +34,7 @@ function Formatted({ text }) {
   });
 }
 
-/** The MHTalk AI conversation in the main pane. */
+/** The ToAi conversation in the main pane. */
 export default function AssistantChat() {
   const app = useApp();
   const compact = useMediaQuery("(max-width: 900px)");
@@ -75,7 +75,7 @@ export default function AssistantChat() {
 
   async function attachPhoto(file) {
     if (!file?.type?.startsWith("image/")) {
-      toast("MHTalk AI can look at photos. Pick a picture.");
+      toast("ToAi can look at photos. Pick a picture.");
       return;
     }
     try {
@@ -135,8 +135,8 @@ export default function AssistantChat() {
         <div className="conv-header__who">
           <span className="assistant-avatar"><Sparkles size={20} /></span>
           <span className="conv-header__text">
-            <span className="conv-header__title">MHTalk AI</span>
-            <span className={`conv-header__subtitle ${sending ? "is-typing" : ""}`}>{sending ? "typing…" : disabled ? "not set up" : `AI assistant${status?.provider_label ? ` · ${status.provider_label}` : ""}`}</span>
+            <span className="conv-header__title">ToAi</span>
+            <span className={`conv-header__subtitle ${sending ? "is-typing" : ""}`}>{sending ? "typingâ€¦" : disabled ? "not set up" : `AI assistant${status?.provider_label ? ` Â· ${status.provider_label}` : ""}`}</span>
           </span>
         </div>
       </header>
@@ -150,14 +150,14 @@ export default function AssistantChat() {
             {!messages.length ? (
               <div className="assistant-empty">
                 <span className="assistant-avatar assistant-avatar--lg"><Sparkles size={30} /></span>
-                <p>{disabled ? "MHTalk AI isn't set up on this server yet." : "Ask me anything — I can explain, write, translate and brainstorm."}</p>
+                <p>{disabled ? "ToAi isn't set up on this server yet." : "Ask me anything â€” I can explain, write, translate and brainstorm."}</p>
               </div>
             ) : null}
             {messages.map((message) => (
               <div key={message.id} className={`msg-row ${message.role === "user" ? "msg-row--out" : "msg-row--in"}`}>
                 <div className="msg-row__inner">
                   <div className={`bubble bubble--${message.role === "user" ? "out" : "in"} ${message.error ? "bubble--ai-error" : ""}`} style={{ "--meta-w": "58px" }}>
-                    {message.thumb ? <img className="ai-photo" src={message.thumb} alt="Photo sent to MHTalk AI" /> : null}
+                    {message.thumb ? <img className="ai-photo" src={message.thumb} alt="Photo sent to ToAi" /> : null}
                     {message.content ? (
                       <span className="bubble__text ai-text">
                         <Formatted text={message.content} />
@@ -171,7 +171,7 @@ export default function AssistantChat() {
             {sending ? (
               <div className="msg-row msg-row--in">
                 <div className="msg-row__inner">
-                  <div className="bubble bubble--in ai-typing" aria-label="MHTalk AI is typing">
+                  <div className="bubble bubble--in ai-typing" aria-label="ToAi is typing">
                     <span /><span /><span />
                   </div>
                 </div>
@@ -188,7 +188,7 @@ export default function AssistantChat() {
         {photo ? (
           <div className="ai-attach">
             <img src={photo.thumb} alt="Photo to send" />
-            <span>Photo · ask about it or just send</span>
+            <span>Photo Â· ask about it or just send</span>
             <button type="button" className="icon-btn" aria-label="Remove photo" onClick={() => setPhoto(null)}><X size={18} /></button>
           </div>
         ) : null}
@@ -213,8 +213,8 @@ export default function AssistantChat() {
               onKeyDown={(event) => {
                 if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) submit(event);
               }}
-              placeholder={disabled ? "MHTalk AI isn't set up yet" : listening ? "Listening…" : "Ask MHTalk AI"}
-              aria-label="Ask MHTalk AI"
+              placeholder={disabled ? "ToAi isn't set up yet" : listening ? "Listeningâ€¦" : "Ask ToAi"}
+              aria-label="Ask ToAi"
               disabled={disabled}
               maxLength={4000}
             />
@@ -244,7 +244,7 @@ export default function AssistantChat() {
             }}
           />
           {text.trim() || photo ? (
-            <button type="submit" className="send-btn composer__action" aria-label="Send to MHTalk AI" disabled={sending || disabled}>
+            <button type="submit" className="send-btn composer__action" aria-label="Send to ToAi" disabled={sending || disabled}>
               <Send size={22} />
             </button>
           ) : (
@@ -278,3 +278,4 @@ export default function AssistantChat() {
     </section>
   );
 }
+

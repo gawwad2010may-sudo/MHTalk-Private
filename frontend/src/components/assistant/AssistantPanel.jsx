@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+﻿import { useEffect } from "react";
 import { Eraser, MessageSquareText, Sparkles } from "lucide-react";
 import { PanelHeader } from "../common/ui";
 import { confirmAction } from "../common/dialogs";
@@ -11,7 +11,7 @@ const SUGGESTIONS = [
   "Give me 5 caption ideas for a travel photo",
 ];
 
-/** Sidebar for MHTalk AI: what it is, quick prompts and clearing the chat. */
+/** Sidebar for ToAi: what it is, quick prompts and clearing the chat. */
 export default function AssistantPanel() {
   const { messages, status } = useAssistant();
   useEffect(() => {
@@ -20,11 +20,11 @@ export default function AssistantPanel() {
 
   return (
     <section className="panel assistant-panel">
-      <PanelHeader title="MHTalk AI" />
+      <PanelHeader title="ToAi" />
       <div className="panel__scroll">
         <div className="assistant-intro">
           <span className="assistant-avatar assistant-avatar--lg"><Sparkles size={30} /></span>
-          <h3>Ask MHTalk AI anything</h3>
+          <h3>Ask ToAi anything</h3>
           <p>Get answers, ideas and drafts in a chat. Your AI chat stays on this device.</p>
           {status && !status.enabled ? (
             <div className="assistant-intro__warn">
@@ -59,7 +59,7 @@ export default function AssistantPanel() {
               className="row assistant-suggestion danger-text"
               onClick={() =>
                 confirmAction({
-                  title: "Clear MHTalk AI chat?",
+                  title: "Clear ToAi chat?",
                   message: "This removes the AI conversation from this device.",
                   confirmLabel: "Clear chat",
                   danger: true,
@@ -76,3 +76,4 @@ export default function AssistantPanel() {
     </section>
   );
 }
+

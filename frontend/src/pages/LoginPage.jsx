@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { errorMessage } from "../api/client";
 import { authApi } from "../api/endpoints";
@@ -35,11 +35,11 @@ export default function LoginPage({ onAuthenticated }) {
     <div className="auth">
       <div className="auth__brand">
         <LogoMark size={36} />
-        <span>MHTalk</span>
+        <span>Teravo</span>
       </div>
       <form className="auth__card" onSubmit={submit} noValidate>
-        <h1>Log in to MHTalk</h1>
-        <p className="auth__lead">Use the phone number and password of your MHTalk account.</p>
+        <h1>Log in to Teravo</h1>
+        <p className="auth__lead">Use the phone number and password of your Teravo account.</p>
         {error ? <div className="form-error" role="alert">{error}</div> : null}
         <div className="field">
           <label htmlFor="login-phone">Phone number</label>
@@ -47,7 +47,7 @@ export default function LoginPage({ onAuthenticated }) {
             id="login-phone"
             type="tel"
             autoComplete="tel"
-            placeholder="+92 300 1234567"
+            placeholder="+98 912 345 6789"
             value={phone}
             onChange={(event) => setPhone(event.target.value)}
             autoFocus
@@ -72,7 +72,7 @@ export default function LoginPage({ onAuthenticated }) {
           {busy ? <Spinner size={18} /> : "Log in"}
         </button>
         <p className="auth__switch">
-          New to MHTalk?{" "}
+          New to Teravo?{" "}
           <a href="/signup" onClick={(event) => { event.preventDefault(); navigate("/signup"); }}>
             Create an account
           </a>
@@ -82,3 +82,6 @@ export default function LoginPage({ onAuthenticated }) {
     </div>
   );
 }
+
+
+

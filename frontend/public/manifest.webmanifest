@@ -1,69 +1,69 @@
-{
-  "id": "/",
-  "name": "MHTalk",
-  "short_name": "MHTalk",
-  "description": "Simple, real-time messaging, voice and video calls.",
-  "start_url": "/",
-  "scope": "/",
-  "display": "standalone",
-  "orientation": "any",
-  "background_color": "#161717",
-  "theme_color": "#161717",
-  "categories": [
-    "social",
-    "communication"
-  ],
-  "icons": [
-    {
-      "src": "/pwa-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/pwa-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/pwa-maskable-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "/pwa-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
-  ],
-  "share_target": {
-    "action": "/share-target",
-    "method": "POST",
-    "enctype": "multipart/form-data",
-    "params": {
-      "title": "title",
-      "text": "text",
-      "url": "url",
-      "files": [
-        {
-          "name": "media",
-          "accept": [
-            "image/*",
-            "video/*",
-            "audio/*",
-            "application/pdf",
-            ".gif",
-            ".webp",
-            ".png",
-            ".jpg",
-            ".jpeg",
-            ".mp4"
-          ]
-        }
-      ]
-    }
-  }
+﻿{
+    "id":  "/",
+    "name":  "Teravo",
+    "short_name":  "Teravo",
+    "description":  "Teravo — پیام‌رسان، تماس صوتی و تصویری",
+    "start_url":  "/",
+    "scope":  "/",
+    "display":  "standalone",
+    "orientation":  "any",
+    "background_color":  "#161717",
+    "theme_color":  "#161717",
+    "categories":  [
+                       "social",
+                       "communication"
+                   ],
+    "icons":  [
+                  {
+                      "src":  "/pwa-192.png",
+                      "sizes":  "192x192",
+                      "type":  "image/png",
+                      "purpose":  "any"
+                  },
+                  {
+                      "src":  "/pwa-512.png",
+                      "sizes":  "512x512",
+                      "type":  "image/png",
+                      "purpose":  "any"
+                  },
+                  {
+                      "src":  "/pwa-maskable-192.png",
+                      "sizes":  "192x192",
+                      "type":  "image/png",
+                      "purpose":  "maskable"
+                  },
+                  {
+                      "src":  "/pwa-maskable-512.png",
+                      "sizes":  "512x512",
+                      "type":  "image/png",
+                      "purpose":  "maskable"
+                  }
+              ],
+    "share_target":  {
+                         "action":  "/share-target",
+                         "method":  "POST",
+                         "enctype":  "multipart/form-data",
+                         "params":  {
+                                        "title":  "title",
+                                        "text":  "text",
+                                        "url":  "url",
+                                        "files":  [
+                                                      {
+                                                          "name":  "media",
+                                                          "accept":  [
+                                                                         "image/*",
+                                                                         "video/*",
+                                                                         "audio/*",
+                                                                         "application/pdf",
+                                                                         ".gif",
+                                                                         ".webp",
+                                                                         ".png",
+                                                                         ".jpg",
+                                                                         ".jpeg",
+                                                                         ".mp4"
+                                                                     ]
+                                                      }
+                                                  ]
+                                    }
+                     }
 }

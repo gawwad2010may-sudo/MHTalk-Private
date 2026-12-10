@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { errorMessage } from "../api/client";
 import { authApi } from "../api/endpoints";
@@ -29,7 +29,7 @@ export default function SignupPage({ onAuthenticated }) {
     const next = {};
     if (!form.display_name.trim()) next.display_name = "Enter your name.";
     const phone = normalizePhone(form.phone);
-    if (!/^\+\d{8,15}$/.test(phone)) next.phone_number = "Enter a valid number with country code, e.g. +92 300 1234567.";
+    if (!/^\+\d{8,15}$/.test(phone)) next.phone_number = "Enter a valid number with country code, e.g. +98 912 345 6789.";
     if (form.email && !/^\S+@\S+\.\S+$/.test(form.email)) next.email = "Enter a valid email address.";
     if (form.password.length < 8) next.password = "Use at least 8 characters.";
     if (form.password !== form.confirm) next.confirm = "Passwords don't match.";
@@ -68,11 +68,11 @@ export default function SignupPage({ onAuthenticated }) {
     <div className="auth">
       <div className="auth__brand">
         <LogoMark size={36} />
-        <span>MHTalk</span>
+        <span>Teravo</span>
       </div>
       <form className="auth__card" onSubmit={submit} noValidate>
         <h1>Create your account</h1>
-        <p className="auth__lead">People can find you on MHTalk by this phone number.</p>
+        <p className="auth__lead">People can find you on Teravo by this phone number.</p>
         {error ? <div className="form-error" role="alert">{error}</div> : null}
 
         <div className="field">
@@ -82,8 +82,8 @@ export default function SignupPage({ onAuthenticated }) {
         </div>
         <div className="field">
           <label htmlFor="su-phone">Phone number</label>
-          <input id="su-phone" type="tel" placeholder="+92 300 1234567" value={form.phone} onChange={update("phone")} autoComplete="tel" />
-          {errors.phone_number ? <span className="field__error">{errors.phone_number}</span> : <span className="field__hint">Local numbers like 0300 1234567 are converted to +92 automatically.</span>}
+          <input id="su-phone" type="tel" placeholder="+98 912 345 6789" value={form.phone} onChange={update("phone")} autoComplete="tel" />
+          {errors.phone_number ? <span className="field__error">{errors.phone_number}</span> : <span className="field__hint">شماره‌های موبایل ایران با ۰۹ به‌صورت خودکار به +98 تبدیل می‌شوند.</span>}
         </div>
         <div className="field">
           <label htmlFor="su-email">Email (optional)</label>
@@ -119,3 +119,5 @@ export default function SignupPage({ onAuthenticated }) {
     </div>
   );
 }
+
+

@@ -31,3 +31,7 @@ __all__ = [
     "MessageMention",
     "ViewOnceOpen",
 ]
+from .ai_wallet import AIWallet
+from .ai_credit_transaction import AICreditTransaction
+
+__all__ += ["AIWallet", "AICreditTransaction"]

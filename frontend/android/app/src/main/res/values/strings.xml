@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">teravo</string>
+    <string name="title_activity_main">teravo</string>
+    <string name="package_name">app.tarachat.ir</string>
+    <string name="custom_url_scheme">app.tarachat.ir</string>
+</resources>
